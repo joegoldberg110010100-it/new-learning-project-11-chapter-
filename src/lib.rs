@@ -19,6 +19,12 @@ pub fn add_two(a: &i64) -> i64{
 pub fn greeting(name: &str) -> String {
     format!("Hi, {}!", name)
 }
+//===============================================================
+pub fn guess(num: i32) {
+    if num > 100 || num < 1 {
+        panic!("You input incorrect value!");
+    }
+}
 
 #[cfg(test)]
 mod tests {
@@ -55,5 +61,11 @@ mod tests {
         assert!(res.contains("Joe"),
                 "Greeting did not contain name, value was `{res}`"
         );
+    }
+
+    #[test]
+    #[should_panic(expected = "You input")]
+    fn greather_that_100() {
+        guess(101);
     }
 }
